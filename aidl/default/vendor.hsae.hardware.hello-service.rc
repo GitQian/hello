@@ -1,0 +1,4 @@
+service vendor.hsae.hardware.hello-default /vendor/bin/hw/vendor.hsae.hardware.hello-service
+    class hal
+    user nobody
+    group nobody

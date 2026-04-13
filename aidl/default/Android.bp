@@ -1,0 +1,16 @@
+cc_binary {
+    name: "vendor.hsae.hardware.hello-service",
+    relative_install_path: "hw",
+    init_rc: ["vendor.hsae.hardware.hello-service.rc"],
+    vintf_fragments: ["vendor.hsae.hardware.hello-service.xml"],
+    vendor: true,
+    srcs: [
+        "main.cpp",
+    ],
+    shared_libs: [
+        "libbinder_ndk",
+        "liblog",
+        "libutils",
+        "vendor.hsae.hardware.hello-ndk_platform",
+    ],
+}

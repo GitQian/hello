@@ -1,0 +1,22 @@
+aidl_interface {
+    name: "vendor.hsae.hardware.hello",
+    vendor_available: true,
+    srcs: ["vendor/hsae/hardware/hello/*.aidl"],
+    unstable: true,
+    backend: {
+        ndk: {
+            enabled: true,
+        },
+        cpp: {
+            enabled: false,
+        },
+        java: {
+            enabled: false,
+        },
+    },
+}
+
+vintf_compatibility_matrix {
+    name: "vendor.hsae.hardware.hello-compatibility-matrix",
+    srcs: ["framework.compatibility.matrix.hello.xml"],
+}

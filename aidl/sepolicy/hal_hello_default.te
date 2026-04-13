@@ -1,0 +1,16 @@
+type hal_hello_default, domain;
+type hal_hello_default_exec, exec_type, vendor_file_type, file_type;
+type hal_hello_service, service_manager_type, vendor_service;
+
+# Allow init to start the process and transition to hal_hello_default domain
+init_daemon_domain(hal_hello_default)
+
+# Allow use of Binder
+binder_use(hal_hello_default)
+binder_call(hal_hello_default, servicemanager)
+
+# Allow registering the specified AIDL service with servicemanager
+add_service(hal_hello_default, hal_hello_service)
+
+# Allow writing to kmsg (for logging if needed)
+allow hal_hello_default kmsg_device:chr_file rw_file_perms;
